@@ -1,0 +1,30 @@
+$primary: #57dbaf;
+$border-radius: 0.75rem;
+$secondary: #2ce77a;
+$tertiary: #c0e4e2;
+$black: #000;
+
+.card {
+  color: $black;
+  background-color: $primary;
+  margin-top: 30px;
+  text-align: center;
+}
+
+.btn-info {
+  background-color: $tertiary;
+  color: $black;
+  --bs-btn-border-color: #{$tertiary};
+  width: fit-content;
+  margin-right: 10px;
+}
+
+.border {
+  background-color: $tertiary;
+  color: $black;
+}
+
+.btn {
+  background-color: $tertiary;
+  color: $black;
+}
