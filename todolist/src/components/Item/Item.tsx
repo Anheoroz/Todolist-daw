@@ -2,25 +2,50 @@ import Button from 'react-bootstrap/Button';
 import Card from 'react-bootstrap/Card';
 import './Item.scss';
 
-function Item() {
+import type { task } from './store/taskStore';
+import type { goal } from './store/goalStore';
+import { useTaskStore } from '../../store/taskStore';
+import { useGoalStore } from '../../store/goalStore';
+import { menuStore } from '../../store/menuStore';
+
+const {removeTask} = useTaskStore.getState();
+const {removeGoal} = useGoalStore.getState();
+
+function Item(props:task | goal) {
+
+
+const isActiveMenu = menuStore((state) => state.menu.active);
+const handleRemove = (e: React.MouseEvent<HTMLButtonElement>) => {
+  e.stopPropagation();
+  if (isActiveMenu === 'tasks') {
+    removeTask(props as task);
+  } else {
+    removeGoal(props as goal);
+  } 
+}
+
+
   return (
     <Card>
       <Card.Body>
+        <Card.Title className="fw-bold">
+          {props.name}
+        </Card.Title>
         <Card.Text className="fw-bold">
           Descripcion
         </Card.Text>
         <Card.Text>
-          Descripción 1
+          {props.description}
         </Card.Text>
         <Card.Text className="fw-bold">
           Fecha de Vencimiento
         </Card.Text>
         <Card.Text>
-          15/05/2026
+          {props.dueDate}
         </Card.Text>
       </Card.Body>
       <Card.Body>
-        <Button>Eliminar</Button>
+        <Button onClick={handleRemove}>Eliminar</Button>
       </Card.Body>
     </Card>
   );
