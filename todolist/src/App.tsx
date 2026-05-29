@@ -12,33 +12,27 @@ import Modal from 'react-bootstrap/Modal';
 import { menuStore } from './store/menuStore';
 import { useTaskStore } from './store/taskStore';
 import { useGoalStore } from './store/goalStore';
+import { initializeTasks } from './store/taskStore';
+import { initializeGoals } from './store/goalStore';
 
 
 function App() {
 
-  const [showModal, setShowModal] = useState(false)
-  const handleOpenModal = () => setShowModal(true)
-  const handleCloseModal = () => setShowModal(false)
-
   const tasks = useTaskStore((state) => state.tasks);
+
   const goals = useGoalStore((state) => state.goals);
+
   const isActiveMenu = menuStore((state) => state.menu.active);
 
-useEffect(() => {
-  useTaskStore.getState().setTasks([
-    { id: 1, name: 'Tarea 1', description: 'Descripción de la tarea 1', dueDate: '2024-12-31' },
-    { id: 2, name: 'Tarea 2', description: 'Descripción de la tarea 2', dueDate: '2024-11-30' },
-  ]);
+  useEffect(() => {
+    initializeTasks();
+    initializeGoals();
+  }, []);
 
-  useGoalStore.getState().setGoals([
-    { id: 1, name: 'Meta 1', description: 'Descripción de la meta 1', dueDate: '2025-01-31' },
-    { id: 2, name: 'Meta 2', description: 'Descripción de la meta 2', dueDate: '2025-02-28' },
-  ]);
+  const [showModal, setShowModal] = useState(false);
 
-  menuStore.getState().setActive('tasks');
-}, []);
-
-
+  const handleOpenModal = () => setShowModal(true);
+  const handleCloseModal = () => setShowModal(false);
 
   return (
   <div className="App">
@@ -60,11 +54,11 @@ useEffect(() => {
 
             {isActiveMenu === 'tasks' ? (
             tasks.map((task) => (
-              <Item key={task.id} {...task} />
+              <Item key={task._id} {...task} />
             ))
             ) : (
               goals.map((goal) => (
-                <Item key={goal.id} {...goal} />
+                <Item key={goal._id} {...goal} />
             ))
             )}
             </div>

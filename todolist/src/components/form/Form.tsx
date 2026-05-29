@@ -28,9 +28,9 @@ const dueDate = inputRefDueDate.current?.value;
 
 if (name && description && dueDate) {
     if (isActiveMenu === 'tasks') {
-        addTask({ id: Date.now(), name, description, dueDate });
+    addTask({ name, description, dueDate } as any);
     } else {
-        addGoal({ id: Date.now(), name, description, dueDate });
+    addGoal({ name, description, dueDate } as any);
     }
 
     if (onAdd) {

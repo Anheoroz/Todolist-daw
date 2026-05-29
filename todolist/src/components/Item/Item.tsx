@@ -2,8 +2,8 @@ import Button from 'react-bootstrap/Button';
 import Card from 'react-bootstrap/Card';
 import './Item.scss';
 
-import type { task } from './store/taskStore';
-import type { goal } from './store/goalStore';
+import type { task } from '../../store/taskStore';
+import type { goal } from '../../store/goalStore';
 import { useTaskStore } from '../../store/taskStore';
 import { useGoalStore } from '../../store/goalStore';
 import { menuStore } from '../../store/menuStore';
